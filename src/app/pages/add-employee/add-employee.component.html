@@ -1,0 +1,62 @@
+<div class="app-shell">
+  <header class="topbar"><a class="brand"><span class="brand-mark brand-mark-small">E M</span><span>Employee Management</span></a><span class="user-chip"><span class="avatar">A</span><span>Administrator</span></span></header>
+  <main class="page-container form-page">
+    <a class="back-link" [routerLink]="['/employees']" [queryParams]="returnQuery">← Back to employees</a>
+    <div class="page-heading compact-heading"><div><h1>Add employee</h1><p class="muted">Fill in the information below to add a new team member.</p></div></div>
+    <section class="panel form-panel">
+      <div class="form-section-title"><span class="section-icon">01</span><div><h2>Personal information</h2><p class="muted">Basic identity and contact details.</p></div></div>
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="form-grid">
+            <label>Username <span class="required">*</span>
+              <input type="text" formControlName="username" placeholder="e.g. jdoe"><small class="field-error" [hidden]="!showError('username')">Username is required.</small>
+            </label>
+            <label>First name <span class="required">*</span>
+              <input type="text" formControlName="firstName" placeholder="Enter first name"><small class="field-error" [hidden]="!showError('firstName')">First name is required.</small>
+            </label>
+            <label>Last name <span class="required">*</span>
+              <input type="text" formControlName="lastName" placeholder="Enter last name"><small class="field-error" [hidden]="!showError('lastName')">Last name is required.</small>
+            </label>
+            <label>Email address <span class="required">*</span>
+              <input type="email" formControlName="email" placeholder="name@company.com"><small class="field-error" [hidden]="!showError('email')">Enter a valid email address.</small>
+            </label>
+            <label>Birth date &amp; time <span class="required">*</span>
+              <input type="datetime-local" formControlName="birthDate" [max]="maxDateTime"><small class="field-error" [hidden]="!showError('birthDate')">Birth date is required and cannot be in the future.</small>
+            </label>
+            <label>Basic salary (IDR) <span class="required">*</span>
+              <div class="input-prefix"><span>Rp</span><input type="number" formControlName="basicSalary" min="0" step="any" placeholder="5000000"></div><small class="field-error" [hidden]="!showError('basicSalary')">Enter a valid non-negative number.</small>
+            </label>
+            <label>Employment status <span class="required">*</span>
+              <select formControlName="status"><option value="" disabled>Select status</option><option>Permanent</option><option>Contract</option><option>Probation</option></select><small class="field-error" [hidden]="!showError('status')">Status is required.</small>
+            </label>
+            <label>Group <span class="required">*</span>
+              <input
+                type="search"
+                [value]="groupSearch"
+                (input)="onGroupSearch($event)"
+                placeholder="Search or select group..."
+                class="group-search"
+                autocomplete="off"
+              >
+
+              <select formControlName="group" (change)="onGroupSelect($event)">
+                <option value="" disabled>Select group</option>
+
+                @for (group of filteredGroups; track group) {
+                  <option [value]="group">
+                    {{ group }}
+                  </option>
+                }
+              </select>
+
+              <small class="field-error" [hidden]="!showError('group')">
+                Please select a group.
+              </small>
+            </label>
+            <label class="full-width">Description <span class="required">*</span><input type="datetime-local" formControlName="description"><small class="field-error" [hidden]="!showError('description')">Description date and time are required.</small></label>
+        </div>
+        @if (formSubmitted && form.invalid) { <div class="alert alert-error form-alert">Please complete all required fields correctly before saving.</div> }
+        <div class="form-actions"><a class="btn btn-secondary" [routerLink]="['/employees']" [queryParams]="returnQuery">Cancel</a><button class="btn btn-primary" type="submit">Save employee <span aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+  </main>
+</div>

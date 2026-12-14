@@ -1,0 +1,25 @@
+<main class="login-page">
+  <section class="login-card">
+    <!-- <div class="brand-mark">EM</div>
+    <p class="eyebrow">EMPLOYEE MANAGEMENT</p> -->
+    <h1>Welcome back!</h1>
+    <p class="muted login-subtitle">Sign in to manage your people and team.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" placeholder="Enter your username" autocomplete="username">
+        @if (form.controls.username.touched && form.controls.username.invalid) {
+        <small class="field-error">Username is required.</small>
+        }
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Enter your password" autocomplete="current-password">
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="field-error">Password is required.</small>
+        }
+        @if (errorMessage) { <div class="alert alert-error" role="alert">{{ errorMessage }}</div> }
+        <button class="btn btn-primary btn-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <!-- <div class="demo-credentials"><strong>Demo account</strong><span>Username: admin</span><span>Password: admin123</span></div> -->
+  </section>
+  <p class="login-footer">© 2026 · Employee Management</p>
+</main>

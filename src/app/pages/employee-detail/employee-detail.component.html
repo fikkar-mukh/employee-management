@@ -1,0 +1,28 @@
+ 
+<div class="app-shell">
+  <header class="topbar"><a class="brand"><span class="brand-mark brand-mark-small">E M</span><span>Employee Management</span></a><span class="user-chip"><span class="avatar">A</span><span>Administrator</span></span></header>
+  <main class="page-container form-page">
+    <a class="back-link" [routerLink]="['/employees']" [queryParams]="returnQuery">← Back to employees</a>
+    @if (employee) {
+      <div class="page-heading compact-heading"><div><p class="eyebrow">PEOPLE / DIRECTORY / PROFILE</p><h1>Employee details</h1><p class="muted">Review employee information and employment details.</p></div><span class="status-badge status-green">{{ employee.status }}</span></div>
+      <section class="panel detail-panel">
+      <div class="profile-header"><div class="avatar avatar-large">{{ employee.firstName.charAt(0) }}{{ employee.lastName.charAt(0) }}</div><div><h2>{{ employee.firstName }} {{ employee.lastName }}</h2><p class="muted">{{ employee.username }} · {{ employee.group }}</p></div></div>
+      <div class="detail-section"><h3>Personal information</h3><div class="detail-grid">
+          <div class="detail-item"><span>Username</span><strong>{{ employee.username }}</strong></div>
+          <div class="detail-item"><span>Full name</span><strong>{{ employee.firstName }} {{ employee.lastName }}</strong></div>
+          <div class="detail-item"><span>Email address</span><strong>{{ employee.email }}</strong></div>
+          <div class="detail-item"><span>Birth date</span><strong>{{ employee.birthDate | date:'dd MMMM yyyy, HH:mm' }}</strong></div>
+      </div></div>
+      <div class="detail-section"><h3>Employment information</h3><div class="detail-grid">
+          <div class="detail-item"><span>Basic salary</span><strong class="detail-salary">{{ employee.basicSalary | currency:'IDR':'symbol':'1.2-2':'id-ID' }}</strong></div>
+          <div class="detail-item"><span>Employment status</span><strong>{{ employee.status }}</strong></div>
+          <div class="detail-item"><span>Group</span><strong>{{ employee.group }}</strong></div>
+          <div class="detail-item"><span>Description date</span><strong>{{ employee.description | date:'dd MMMM yyyy, HH:mm' }}</strong></div>
+      </div></div>
+      <div class="detail-footer"><button class="btn btn-primary" type="button" [routerLink]="['/employees']" [queryParams]="returnQuery">OK, back to list</button></div>
+      </section>
+    } @else {
+      <section class="panel not-found"><h2>Employee not found</h2><p class="muted">The employee may have been removed or the URL is invalid.</p><a class="btn btn-primary" [routerLink]="['/employees']" [queryParams]="returnQuery">Return to employee list</a></section>
+    }
+  </main>
+</div>

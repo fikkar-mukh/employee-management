@@ -1,0 +1,55 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand"><span class="brand-mark brand-mark-small">E M</span><span>Employee Management</span></a>
+    <div class="topbar-right"><span class="user-chip"><span class="avatar">A</span><span>Administrator</span></span><button class="btn btn-ghost btn-sm" type="button" (click)="logout()">Sign out</button></div>
+  </header>
+
+  <main class="page-container">
+    <div class="page-heading">
+      <div><p class="eyebrow">PEOPLE / DIRECTORY</p><h1>Employee Directory</h1><p class="muted">Manage and keep track of your team members.</p></div>
+      <a class="btn btn-primary" [routerLink]="['/employees/new']" [queryParams]="currentQuery">＋ Add employee</a>
+    </div>
+
+    <section class="panel filter-panel">
+      <div class="panel-heading"><div><h2>Find employees</h2><p class="muted">Both filters are applied together (AND).</p></div><button class="btn btn-text btn-sm" type="button" (click)="clearFilters()">Clear filters</button></div>
+      <div class="filter-grid">
+      <label>First name<input type="search" placeholder="Search first name..." [value]="firstNameFilter" (input)="onFirstNameInput($event)"></label>
+      <label>Email address<input type="search" placeholder="Search email..." [value]="emailFilter" (input)="onEmailInput($event)"></label>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="table-toolbar"><div><h2>All employees <span class="count-pill">{{ filteredEmployees.length }}</span></h2><p class="muted">A total of {{ employees.length }} records in your directory.</p></div>
+      <label class="page-size-control">Rows per page<select [value]="pageSize" (change)="changePageSize($event)"><option [value]="5">5</option><option [value]="10">10</option><option [value]="25">25</option><option [value]="50">50</option></select></label>
+      </div>
+
+      <div class="table-scroll">
+          <table>
+              <thead><tr>
+              <th><button class="sort-button" (click)="sortBy('firstName')">Employee {{ sortIcon('firstName') }}</button></th>
+              <th><button class="sort-button" (click)="sortBy('email')">Email {{ sortIcon('email') }}</button></th>
+              <th><button class="sort-button" (click)="sortBy('group')">Group {{ sortIcon('group') }}</button></th>
+              <th><button class="sort-button" (click)="sortBy('basicSalary')">Basic salary {{ sortIcon('basicSalary') }}</button></th>
+              <th><button class="sort-button" (click)="sortBy('status')">Status {{ sortIcon('status') }}</button></th>
+              <th class="actions-heading">Actions</th>
+              </tr></thead>
+              <tbody>
+                  @for (employee of pagedEmployees; track employee.id) {
+                      <tr>
+                      <td><a class="employee-cell" [routerLink]="['/employees', employee.id]" [queryParams]="currentQuery"><span class="avatar avatar-table">{{ employee.firstName.charAt(0) }}{{ employee.lastName.charAt(0) }}</span><span><strong>{{ employee.firstName }} {{ employee.lastName }}</strong><small>{{ employee.username }}</small></span></a></td>
+                      <td>{{ employee.email }}</td><td>{{ employee.group }}</td>
+                      <td class="salary-cell">{{ employee.basicSalary | currency:'IDR':'symbol':'1.0-0':'id-ID' }}</td>
+                      <td><span class="status-badge" [ngClass]="statusClass(employee.status)">{{ employee.status }}</span></td>
+                      <td><div class="action-buttons"><button class="icon-button edit-action" type="button" title="Edit (demo action)" (click)="notifyEdit(employee)">Edit</button><button class="icon-button delete-action" type="button" title="Delete employee" (click)="deleteEmployee(employee)">Delete</button></div></td>
+                      </tr>
+                  } @empty {
+                      <tr><td colspan="6" class="empty-state"><span class="empty-icon">⌕</span><strong>No employees found</strong><span>Try adjusting your search filters.</span></td></tr>
+                  }
+              </tbody>
+          </table>
+      </div>
+      <div class="pagination"><span class="muted pagination-info">Showing {{ showingFrom }}–{{ showingTo }} of {{ filteredEmployees.length }}</span><div class="pagination-actions"><button class="page-button" [disabled]="page <= 1" (click)="goToPage(page - 1)">Previous</button><span class="page-indicator">{{ page }} / {{ totalPages }}</span><button class="page-button" [disabled]="page >= totalPages" (click)="goToPage(page + 1)">Next</button></div></div>
+    </section>
+    @if (toastMessage) { <div class="toast" [ngClass]="toastType" role="status">{{ toastMessage }}</div> }
+    </main>
+</div>
