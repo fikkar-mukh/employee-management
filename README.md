@@ -1,6 +1,6 @@
-# PeopleDesk — Employee Management System
+# Employee Management
 
-Mini project Angular 20.
+Angular 20.
 
 ## Fitur
 

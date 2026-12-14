@@ -175,7 +175,7 @@ export class EmployeeListComponent implements OnInit, OnDestroy {
   }
 
   notifyEdit(employee: Employee): void {
-    this.showToast(`Edit action selected for ${employee.firstName} ${employee.lastName}. (Demo only)`, 'toast-warning');
+    this.showToast(`Edit action selected for ${employee.firstName} ${employee.lastName}`, 'toast-warning');
   }
 
   sortIcon(field: EmployeeSortField): string { 
